@@ -820,6 +820,13 @@ img {
   font-weight: 500;
 }
 
+@media (min-width: 1500px){
+  .curly-vector{
+    top: 110.5px;
+    left: 500.56px;
+  }
+}
+
 /* ===== Tablet (Figma 768px) ===== */
 @media (max-width: 1100px) {
   /* ----- Nav ----- */
