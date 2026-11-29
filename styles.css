@@ -265,7 +265,7 @@ img {
   background: var(--bg-hero);
   position: relative;
   overflow: hidden;
-  padding: 0px 23px 66px 72px;
+  padding: 0 clamp(16px, 1.6vw, 23px) 66px clamp(24px, 5vw, 72px);
 }
 
 .hero-container {
@@ -274,6 +274,7 @@ img {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: clamp(16px, 2vw, 32px);
   position: relative;
 }
 /* 
@@ -291,13 +292,13 @@ img {
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: 26px;                  
+  gap: 26px;
   position: relative;
   z-index: 5;
-  flex: 0 1 606px;
+  flex: 1 1 45%;
+  min-width: 0;                /* allows shrinking */
   max-width: 606px;
-  max-height: 583px;
-  margin-top: 80px;           
+  margin-top: clamp(32px, 5.5vw, 80px);          
 }
 
 /* .hero-content {
@@ -309,7 +310,7 @@ img {
     z-index: 5;
 } */
 
-.hero-title {
+/* .hero-title {
   font-size: 64px;
   line-height: 85px;
   font-weight: 700;
@@ -319,18 +320,20 @@ img {
   text-transform: capitalize;
   width: 620px;
   max-width: calc(100% + 14px);
-}
-
-/* .hero-art-wrapper {
-    flex: 1 1 55%;
-    min-width: 0;
-    max-width: 739.13px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    position: relative;
-    margin-top: 56px;
 } */
+
+.hero-title{
+  font-size: clamp(40px, 4.45vw, 64px);   /* 64px at 1440 */
+  line-height: 1.33; 
+  font-weight: 700;                     /* 85/64 */
+  width: 100%;                            /* was 620px */
+  max-width: 100%;
+  font-family: var(--font-main);
+  letter-spacing: 0;
+  font-weight: 700;
+  color: #000;
+  text-transform: capitalize;
+}
 
 .hero-title-break {
   display: none;
@@ -353,13 +356,16 @@ img {
 }
 
 .hero-description {
-  font-size: 18px;
-  line-height: 32px;
-  width: 606px;
+  /* line-height: 32px; */
   color: #000000;
   font-weight: 400;
   font-family: var(--font-main);
   text-transform: capitalize;
+
+  width: 100%;                            /* was 606px */
+  max-width: 606px;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.78; 
 }
 
 .hero-checklist {
@@ -402,14 +408,16 @@ img {
 
 .hero-art-wrapper {
   position: relative;
-  flex: 0 1 739.13px;
   max-width: 739.13px;
-  min-width: 0;
-  display: flex;
   flex-shrink: 0;
+  position: relative;
+  flex: 1 1 55%;                          /* removed flex-shrink: 0 */
+  min-width: 0;
+  max-width: 739.13px;
+  display: flex;
   justify-content: center;
   align-items: flex-start;
-  margin-top: 56px;
+  margin-top: clamp(24px, 3.9vw, 56px);
 }
 
 /* .hero-art-wrapper {
@@ -425,8 +433,9 @@ img {
 
 /* Figma banner (illustration + trust badges) is 739.13 x 607 */
 .hero-art-wrapper > img:first-child {
-  width: 100%;
   max-width: 739.13px;
+  width: 100%;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
   display: block;
@@ -455,7 +464,7 @@ img {
 .why-container {
   width: 100%;
   max-width: 1240px;
-  margin: 0 0;
+  margin: auto;
   display: grid;
   grid-template-columns: minmax(0, 603.5px) minmax(0, 603.5px);
   grid-template-areas:
@@ -614,10 +623,11 @@ img {
   grid-area: cards;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;          /* was flex-start */
   justify-content: center;
   gap: 40px;
   width: 100%;
+  min-width: 0;
   min-height: 594px;
   align-self: stretch;
   position: relative;
@@ -632,8 +642,10 @@ img {
   border: 1px solid var(--card-border);
   border-radius: 8px;
   cursor: pointer;
-  width: 594px;
-  height: 142px;
+  width: 100%;                   /* was 594px */
+  max-width: 594px;
+  height: auto;                  /* was 142px */
+  min-height: 142px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -673,29 +685,28 @@ img {
 
 .feature-title {
   width: fit-content;
+  max-width: 100%;
   margin-top: -1px;
   font-family: var(--des-large-title-font-family);
   font-weight: var(--des-large-title-font-weight);
-  font-size: var(--des-large-title-font-size);
+  font-size: clamp(20px, 1.67vw, 24px);   /* 24px at 1440 */
   letter-spacing: var(--des-large-title-letter-spacing);
   line-height: var(--des-large-title-line-height);
-  font-style: var(--des-large-title-font-style);
-  color: #000000;
-  white-space: nowrap;
+  color: #000;
+  white-space: normal;           /* was nowrap */
   text-transform: capitalize;
   transition: color 0.2s ease;
 }
 
 .feature-desc {
   align-self: stretch;
-  height: 59px;
+  height: auto;                  /* was 59px */
   font-family: var(--des-body-regular-font-family);
   font-weight: var(--des-body-regular-font-weight);
-  font-size: var(--des-body-regular-font-size);
+  font-size: clamp(16px, 1.25vw, 18px);   /* 18px at 1440 */
   letter-spacing: var(--des-body-regular-letter-spacing);
   line-height: var(--des-body-regular-line-height);
-  font-style: var(--des-body-regular-font-style);
-  color: #000000;
+  color: #000;
   text-transform: capitalize;
 }
 
@@ -896,10 +907,11 @@ img {
 
   .hero-actions {
     justify-content: center;
-    gap: 24px;
     width: 100%;
     margin-top: 24px;
     margin-right: 0;
+    flex-wrap: wrap;
+    gap: 16px 26px;
   }
 
   /* Keep both CTA buttons at their Figma width */
@@ -927,7 +939,7 @@ img {
 
   /* ----- Why Compliance Section (exported tablet frame) ----- */
   .why-section {
-    padding: 50px 134.77px 50px 20px;
+    padding: auto;
     overflow: visible;
   }
 
@@ -951,17 +963,19 @@ img {
   }
 
   .why-title {
+    grid-area: header;
+    display: block;
+    position: relative;
     width: 100%;
     max-width: 603.5px;
-    margin: -1px 0 0;
-    text-align: center;
-    font-family: var(--ta-h2-heading-font-family);
-    font-weight: var(--ta-h2-heading-font-weight);
-    font-size: var(--ta-h2-heading-font-size);
-    letter-spacing: var(--ta-h2-heading-letter-spacing);
-    line-height: var(--ta-h2-heading-line-height);
-    font-style: var(--ta-h2-heading-font-style);
-    position: relative;
+    /* max-height removed */
+    margin-top: -1px;
+    font-family: var(--des-h2-heading-font-family);
+    font-weight: var(--des-h2-heading-font-weight);
+    font-size: clamp(34px, 3.33vw, 48px);    /* 48px at 1440 */
+    line-height: 1.46;                       /* 70/48 */
+    color: #000;
+    text-transform: capitalize;
   }
 
   .why-description {
@@ -976,6 +990,9 @@ img {
     letter-spacing: var(--ta-body-regular-letter-spacing);
     line-height: var(--ta-body-regular-line-height);
     font-style: var(--ta-body-regular-font-style);
+    grid-area: desc;
+    color: #000;
+    text-transform: capitalize;
   }
 
   .why-visual-col {
@@ -983,7 +1000,7 @@ img {
     max-width: 613.23px;
     height: auto;
     aspect-ratio: 1.03;
-    margin: 0 auto;
+    margin: 79.6px auto 0px;
     padding: 3rem;
   }
 
@@ -993,8 +1010,14 @@ img {
     height: auto;
     margin: 0 auto;
     display: block;
-    padding: 79.6px;
+    /* padding: 79.6px; */
     padding-bottom: 0px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: clamp(32px, 5.5vw, 79.87px);
+    object-fit: contain;
+    object-position: bottom right;
   }
 
   .why-cards-col {
@@ -1030,7 +1053,7 @@ img {
   .feature-desc {
     height: auto;
     padding: 0;
-    width: 513px;
+    width: min(513px, calc(100vw - 244px));;
     font-family: var(--ta-body-regular-font-family);
     font-weight: var(--ta-body-regular-font-weight);
     font-size: var(--ta-body-regular-font-size);
@@ -1043,9 +1066,9 @@ img {
     display: block;
     position: absolute;
     bottom: 570px;
-    left: -20px;
-    width: 115px;
-    height: auto;
+    left: -80px;
+    width: 161.52px;
+    height: 34.17px;
     opacity: 0.9;
     pointer-events: none;
   }
@@ -1062,8 +1085,7 @@ img {
   .curly-vector {
     width: 30.39px;
     height: auto;
-
-    top: calc(240px - (1440px - 100vw) * -0.1);
+    top: calc(248px - (1440px - 100vw) * -0.1);
     left: auto;
     bottom: -20px;
     right: 30px;
@@ -1096,7 +1118,7 @@ img {
   /* ----- Hero Section ----- */
   /* Figma Mobile: 26px top, 16px sides, 50px bottom */
   .hero-section {
-    padding: 26px 16px 19.87px;
+    padding: 20px 16px 19.87px;
   }
 
   .hero-container {
@@ -1224,7 +1246,7 @@ img {
     width: 23.7px;
     height: auto;
 
-    top: calc(135.87px - (1440px - 100vw) * -0.3);
+    top: calc(110.87px - (1440px - 100vw) * -0.3);
     left: auto;
     bottom: -15px;
     right: 10px;
@@ -1247,16 +1269,16 @@ img {
   .why-visual-col {
     width: 100%;
     max-width: 100%;
-    margin-top: 6rem;
+    margin-top: clamp(0px, calc(7rem - (100vw - 1100px) * 0.3294), 4rem);;
     height: auto;
-    aspect-ratio: 1/calc(1.2 + (1440px - 100vw) * 0.0005);
+    aspect-ratio: 1;
   }
 
   .why-visual-img {
     width: 100%;
-        max-width: 100%;
-        padding: 79.87px;
-        padding-bottom: 40px;
+    max-width: 100%;
+    padding: 49.87px;
+    padding-bottom: 40px;
   }
 
   .why-cards-col {
@@ -1343,5 +1365,24 @@ img {
     bottom: -9px;
     height: 10px;
     transform: rotate(-2deg);
+  }
+}
+
+@media (max-width: 500px){
+  .why-visual-col{
+    margin-top: clamp(0px, calc(7rem - (100vw - 1100px) * 0.3294), 7rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px){
+  .why-visual-col{
+    margin: 49.6px auto 0px;
+  }
+}
+
+
+@media (min-width: 415px) and (max-width: 600px){
+  .curly-vector{
+    top: calc(60.87px - (1440px - 100vw) * -0.3);
   }
 }
